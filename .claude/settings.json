@@ -1,0 +1,32 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "./output"],
+      "description": "Read and write generated application files to the output directory"
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+      },
+      "description": "Push generated application to GitHub repository"
+    }
+  },
+  "agents": {
+    "orchestrator": ".claude/agents/orchestrator.md",
+    "planner": ".claude/agents/planner.md",
+    "backend": ".claude/agents/backend.md",
+    "frontend": ".claude/agents/frontend.md",
+    "security": ".claude/agents/security.md",
+    "tester": ".claude/agents/tester.md",
+    "devops": ".claude/agents/devops.md",
+    "documenter": ".claude/agents/documenter.md"
+  },
+  "skills": [
+    ".claude/skills/code-generation.md",
+    ".claude/skills/mcp-tools.md",
+    ".claude/skills/agent-handoff.md"
+  ]
+}
